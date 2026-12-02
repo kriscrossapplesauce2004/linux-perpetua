@@ -750,6 +750,22 @@ config DRM_PANEL_NOVATEK_NT37700F
 	  Say Y here if you want to enable support for Novatek NT37700F DSI
 	  panel module. The panel has a resolution of 1080x2160.
 
+config DRM_PANEL_NOVATEK_NT37705
+	tristate "Novatek NT37705 DSI panel"
+	depends on OF
+	depends on DRM_MIPI_DSI
+	depends on BACKLIGHT_CLASS_DEVICE
+	select DRM_DISPLAY_DSC_HELPER
+	select DRM_DISPLAY_HELPER
+	help
+	  Say Y here to enable support for the CSOT 1080x2400 AMOLED panel
+	  with a Novatek NT37705 controller, as used in the Motorola Edge 40
+	  Pro. The panel runs in command mode with DSC, at 48 to 165 Hz,
+	  and sets its brightness through DCS commands.
+
+	  To compile this driver as a module, choose M here: the module
+	  will be called panel-novatek-nt37705.
+
 config DRM_PANEL_NOVATEK_NT37706
 	tristate "Novatek NT37706 DSI panel"
 	depends on OF
